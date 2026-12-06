@@ -1,0 +1,16 @@
+name: Validate translations
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate language JSON
+        run: |
+          for file in lang/*.json; do
+            jq -e 'type == "object" and ( .["language.name"] | type == "string" and length > 0 ) and ( .["language.region"] | type == "string" and length > 0 ) and ( .["language.code"] | type == "string" and length > 0 )' "$file" >/dev/null
+          done
