@@ -13,4 +13,8 @@ jobs:
         run: |
           for file in lang/*.json; do
             jq -e 'type == "object" and ( .["language.name"] | type == "string" and length > 0 ) and ( .["language.region"] | type == "string" and length > 0 ) and ( .["language.code"] | type == "string" and length > 0 )' "$file" >/dev/null
+            code="${file#lang/}"
+            code="${code%.json}"
+            jq -e --arg code "$code" 'any(.[]; .code == $code)' languages.json >/dev/null
           done
+          jq -e 'type == "array" and all(.[]; (.code | type == "string" and length > 0) and (.name | type == "string" and length > 0) and (.region | type == "string" and length > 0))' languages.json >/dev/null

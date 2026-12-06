@@ -6,6 +6,9 @@
    `\n`; only change the translated values.
 3. Keep `language.name`, `language.region`, and `language.code` present and
    non-empty. The filename, not `language.code`, determines the resource path.
-4. Save files as UTF-8 JSON and check that the JSON parses before submitting.
-5. Open a pull request with the language code and a short summary of the
+4. Add or update the matching entry in `languages.json`, using the filename
+   code, display name, region, and bidirectional flag when needed.
+5. Save files as UTF-8 JSON and check that both JSON files parse before
+   submitting.
+6. Open a pull request with the language code and a short summary of the
    changes.
